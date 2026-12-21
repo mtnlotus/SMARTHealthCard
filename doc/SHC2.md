@@ -57,7 +57,9 @@ let result = try await verifier.verify(text: scanned)
 if result.auth.isAuthenticated, result.isIssuerTrusted, let link = result.contents?.healthLink {
     let resolution = try await HealthLinkResolver().resolve(link, recipient: "Example Clinic")
     let records = try await verifier.verifyLinkedRecords(in: resolution, scannedCard: result.card)
-    // records[i].binding == .boundToCard
+    for case .success(let record) in records where record.binding == .boundToCard {
+        // signed by the issuer and bound to this card
+    }
 }
 ```
 
@@ -71,5 +73,5 @@ if result.auth.isAuthenticated, result.isIssuerTrusted, let link = result.conten
 
 1. Choose a new shc2-poc commit, and read its `spec/` changes.
 2. Copy `spec/vectors/*.json` into `Tests/SHC2Tests/Vectors/`, and update `SOURCE.md`.
-3. Update the commit hash in this file, in `README.md`, and in `Package.swift` comments.
+3. Update the commit hash in this file, `README.md`, and `CHANGELOG.md`.
 4. Run `swift test --filter SHC2Tests`, then fix differences in the transport, framing, or auth code.

@@ -38,7 +38,7 @@ if result.isValid {
 | `revocation` | `rid` checked against the issuer CRL, when the key has a `crlVersion` |
 | `issues` | Spec violations: `alg`/`zip`/`kid`, https `iss`, `vc.type`, bundle type, and kid must equal the RFC 7638 thumbprint |
 
-`isValid` requires all of the above. Keys are cached; verification results are not.
+`isValid` requires a valid signature, a trusted issuer, a current validity period, no conformance issues, and a revocation status other than `.revoked`. Keys are cached; verification results are not. See [doc/Security.md](doc/Security.md) for the full trust model.
 
 For SwiftUI apps, `HealthCardModel` (`@MainActor @Observable`) parses input synchronously, verifies it asynchronously, and cancels stale work. It loads every credential in a `.smart-health-card` file, not just the first.
 
@@ -72,6 +72,10 @@ Supported:
 - The built-in `raw` codec.
 
 Not yet supported: the `fhir` (MKV1 Pack) codec, WebAssembly codecs (register them with `SHC2CodecRegistry`), and `SHC2DIF1` incremental evidence. Cards that use these are still authenticated; their contents are reported as an unsupported codec.
+
+## Documentation
+
+See [`doc/`](doc/README.md): [Architecture](doc/Architecture.md), [Design decisions](doc/DesignDecisions.md), [Security model](doc/Security.md), [SHC2](doc/SHC2.md), [Testing](doc/Testing.md). Contributions are welcome. See [CONTRIBUTING](CONTRIBUTING.md) and [SECURITY](SECURITY.md).
 
 ## Testing
 
