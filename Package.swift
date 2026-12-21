@@ -6,25 +6,37 @@ import PackageDescription
 let package = Package(
 	name: "SMARTHealthCard",
 	platforms: [
-		.macOS(.v15),
-		.iOS(.v17),
+		// OS 26 is required for CryptoKit ML-DSA (post-quantum) signatures.
+		.macOS(.v26),
+		.iOS(.v26),
 	],
 	products: [
-		// Products define the executables and libraries a package produces, making them visible to other packages.
+		// SMART Health Cards 1.x and SMART Health Links (HL7 IG v1.0.0).
 		.library(
 			name: "SMARTHealthCard",
 			targets: ["SMARTHealthCard"]
 		),
+		// EXPERIMENTAL: the "SHC2" post-quantum proposal (github.com/jmandel/shc2-poc). Wire format may change.
+		.library(
+			name: "SHC2",
+			targets: ["SHC2"]
+		),
 	],
 	dependencies: [
-		.package(url: "https://github.com/apple/FHIRModels.git", "0.7.0"..<"1.0.0"),
+		.package(url: "https://github.com/apple/FHIRModels.git", from: "0.9.4"),
 	],
 	targets: [
-		// Targets are the basic building blocks of a package, defining a module or a test suite.
-		// Targets can depend on other targets in this package and products from dependencies.
 		.target(
 			name: "SMARTHealthCard",
 			dependencies: [
+				.product(name: "ModelsR4", package: "FHIRModels"),
+			],
+			exclude: ["JOSE/LICENSE.txt"]
+		),
+		.target(
+			name: "SHC2",
+			dependencies: [
+				"SMARTHealthCard",
 				.product(name: "ModelsR4", package: "FHIRModels"),
 			]
 		),
@@ -33,5 +45,11 @@ let package = Package(
 			dependencies: ["SMARTHealthCard"],
 			resources: [.copy("TestData")]
 		),
-	]
+		.testTarget(
+			name: "SHC2Tests",
+			dependencies: ["SHC2", "SMARTHealthCard"],
+			resources: [.copy("Vectors")]
+		),
+	],
+	swiftLanguageModes: [.v6]
 )

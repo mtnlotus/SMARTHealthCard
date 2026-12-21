@@ -1,24 +1,29 @@
 {
-  "configurations" : [
+  "configurations": [
     {
-      "id" : "19B04DBD-A384-4EFC-8DE9-5D9778925799",
-      "name" : "Test Scheme Action",
-      "options" : {
-
-      }
+      "id": "19B04DBD-A384-4EFC-8DE9-5D9778925799",
+      "name": "Test Scheme Action",
+      "options": {}
     }
   ],
-  "defaultOptions" : {
-    "performanceAntipatternCheckerEnabled" : true
+  "defaultOptions": {
+    "performanceAntipatternCheckerEnabled": true
   },
-  "testTargets" : [
+  "testTargets": [
     {
-      "target" : {
-        "containerPath" : "container:",
-        "identifier" : "SMARTHealthCardTests",
-        "name" : "SMARTHealthCardTests"
+      "target": {
+        "containerPath": "container:",
+        "identifier": "SMARTHealthCardTests",
+        "name": "SMARTHealthCardTests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:",
+        "identifier": "SHC2Tests",
+        "name": "SHC2Tests"
       }
     }
   ],
-  "version" : 1
+  "version": 1
 }

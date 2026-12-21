@@ -1,0 +1,67 @@
+{
+  "description": "Normative test vectors for spec/transport.md (QR digit coding, prefixes, shc2:/b/ link text, and malformed rejections).",
+  "vectors": [
+    {
+      "name": "qr-bare-base",
+      "cardHex": "025348320400ad1e9adfef6352f862f6213d0c68a7bcf6940d6cc321ec4c49a72ba1c510885c065ff6a3a8ed8ee1906ba5a96f8300779b",
+      "expectedAuthKind": "none",
+      "expectedInnerBodyHex": "025348320400ad1e9adfef6352f862f6213d0c68a7bcf6940d6cc321ec4c49a72ba1c510885c065ff6a3a8ed8ee1906ba5a96f8300",
+      "qrText": "shc2:/00654519495295149086145358859681202785517033622135153188411362427681665119737246929330465352845269161947548994012867493186296404309915",
+      "expectedEntries": 2
+    },
+    {
+      "name": "qr-viewer-prefixed-base",
+      "cardHex": "025348320400ff4d86bd539b2a8aaa13e1ccafb3b89f80cec78e72f04bb43b6d1672cd99bee7b6066b970b3677398dba8d26a9f8990316e7ff65ae05ed0d339f3e5ff9719e7b009c0d5092234bc2d188ebe39180fbb3c125981672ee3d88dd897cba25c6a1f6ce35cb12b9daac7dc568ac5002e98cc7f18ad56bd84422",
+      "expectedAuthKind": "none",
+      "expectedInnerBodyHex": "025348320400ff4d86bd539b2a8aaa13e1ccafb3b89f80cec78e72f04bb43b6d1672cd99bee7b6066b970b3677398dba8d26a9f8990316e7ff65ae05ed0d339f3e5ff9719e7b009c0d5092234bc2d188ebe39180fbb3c125981672ee3d88dd897cba25c6a1f6ce35cb12b9daac7dc568ac5002e98cc7f18ad56bd8",
+      "qrText": "https://lab.smarthealth.cards/#shc2:/0065451949529523121821720916339338478726065634477364489614689661412821308790579557069432755738373272550315611043841498910882934299104999718879171593536514482310322478245900171581000262475548365314851843847084786129515889867058702498757818106329730710378990527089842872458448501669432707057152649242002466",
+      "expectedEntries": 2
+    },
+    {
+      "name": "link-text-base-shlink-only",
+      "cardHex": "02534832040001d0dd08e84e745f3a2918fbe00e3d0a0c843d81f1e26dce1212c7e0990bfa743c2007b80040d6c96a254e4c3287365e6bddd92e35647cf20e26421c40adab8d8ece4ecd0b05a9758a3ffcf9213fa7e94f46ae9a4aced70432c60fcda25bbc58368bbad74c46966f9eb1f167e1608da75605ab91e58ef4cd562930f82b9f5757a5d570cc733d4725ee7b696f8d358dcbbbc11800ac58",
+      "expectedAuthKind": "none",
+      "expectedInnerBodyHex": "02534832040001d0dd08e84e745f3a2918fbe00e3d0a0c843d81f1e26dce1212c7e0990bfa743c2007b80040d6c96a254e4c3287365e6bddd92e35647cf20e26421c40adab8d8ece4ecd0b05a9758a3ffcf9213fa7e94f46ae9a4aced70432c60fcda25bbc58368bbad74c46966f9eb1f167e1608da75605ab91e58ef4cd562930f82b9f5757a5d570cc733d4725ee7b696f8d358dcbbbc11800",
+      "linkText": "shc2:/b/AlNIMgQAAdDdCOhOdF86KRj74A49CgyEPYHx4m3OEhLH4JkL-nQ8IAe4AEDWyWolTkwyhzZea93ZLjVkfPIOJkIcQK2rjY7OTs0LBal1ij_8-SE_p-lPRq6aSs7XBDLGD82iW7xYNou610xGlm-esfFn4WCNp1YFq5HljvTNVikw-CufV1el1XDMcz1HJe57aW-NNY3Lu8EYAKxY",
+      "expectedShlink": {
+        "url": "https://lab.smarthealth.cards/demo-shl/ips-ed-trauma.jwe",
+        "key": "FxWPAyPu22V2albOYxVdIsMZl58eD4jfW53OPBATWW4",
+        "exp": 1924905600,
+        "flag": "U",
+        "label": "Full ED Trauma Transfer Summary + Labs"
+      }
+    },
+    {
+      "name": "link-text-bare-hash-addressed",
+      "cardHex": "00bb18753bbaab35282c49ce79f2370a77dac995510d376ed268f945ed7218f38fabcdba9b",
+      "expectedAuthKind": "none",
+      "expectedInnerBodyHex": "00bb18753bbaab35282c49ce79f2370a77dac995510d376ed268f945ed7218f38fabcd",
+      "linkText": "shc2:/b/ALsYdTu6qzUoLEnOefI3CnfayZVRDTdu0mj5Re1yGPOPq826mw"
+    },
+    {
+      "name": "reject-non-digit-qr",
+      "qrText": "shc2:/00123a45",
+      "expectedError": "not a digit string"
+    },
+    {
+      "name": "reject-impossible-digit-length",
+      "qrText": "shc2:/0123",
+      "expectedError": "impossible length"
+    },
+    {
+      "name": "reject-out-of-range-tail-block",
+      "qrText": "shc2:/999",
+      "expectedError": "out of range"
+    },
+    {
+      "name": "reject-non-canonical-base64url",
+      "linkText": "shc2:/b/AB",
+      "expectedError": "canonical"
+    },
+    {
+      "name": "reject-impossible-base64url-length",
+      "linkText": "shc2:/b/A",
+      "expectedError": "impossible length"
+    }
+  ]
+}

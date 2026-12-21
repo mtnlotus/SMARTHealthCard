@@ -1,13 +1,13 @@
 {
-  "originHash" : "bb3455e087523a75c9fbfa7d526ac5ec32290046b3e51110ddc50177c2002a3e",
+  "originHash" : "165cda29141886749c5640d5274cb08e002f28de60759f78a8ec51982fda75a0",
   "pins" : [
     {
       "identity" : "fhirmodels",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/FHIRModels.git",
       "state" : {
-        "revision" : "b7fcf26b818704f489719f8cdd9e270aaab37823",
-        "version" : "0.7.0"
+        "revision" : "d3abe06ad46ffc5609c0b96cdfdaaca9f636e360",
+        "version" : "0.9.4"
       }
     }
   ],

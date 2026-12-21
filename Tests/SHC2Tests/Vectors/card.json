@@ -1,0 +1,295 @@
+{
+  "description": "Normative test vectors for spec/card.md (unsigned registered & hash-addressed cards, 2-byte check, canonical LEB128, and D3 reserved tag refusals).",
+  "vectors": [
+    {
+      "name": "unsigned-hash-addressed-opaque",
+      "cardHex": "00bb18753bbaab35282c49ce79f2370a77dac995510d376ed268f945ed7218f38fabcdba9b",
+      "expectedAuthKind": "none",
+      "expectedInnerBodyHex": "00bb18753bbaab35282c49ce79f2370a77dac995510d376ed268f945ed7218f38fabcd"
+    },
+    {
+      "name": "unsigned-registered-raw-link-only",
+      "cardHex": "017b2273686c696e6b223a7b2275726c223a2268747470733a2f2f73686c2e6578616d706c652e6f72672f6d2f39663865376436633562346133323130222c226b6579223a226447567a6443317a61477870626d747a4c544d794c574a3564475574613256354c585a686248566c4c5441222c22657870223a313839333435363030302c22666c6167223a224c222c226c6162656c223a2250617469656e742053756d6d617279204c696e6b227d7d5eaf",
+      "expectedAuthKind": "none",
+      "expectedInnerBodyHex": "017b2273686c696e6b223a7b2275726c223a2268747470733a2f2f73686c2e6578616d706c652e6f72672f6d2f39663865376436633562346133323130222c226b6579223a226447567a6443317a61477870626d747a4c544d794c574a3564475574613256354c585a686248566c4c5441222c22657870223a313839333435363030302c22666c6167223a224c222c226c6162656c223a2250617469656e742053756d6d617279204c696e6b227d7d",
+      "expectedShlink": {
+        "url": "https://shl.example.org/m/9f8e7d6c5b4a3210",
+        "key": "dGVzdC1zaGxpbmtzLTMyLWJ5dGUta2V5LXZhbHVlLTA",
+        "exp": 1893456000,
+        "flag": "L",
+        "label": "Patient Summary Link"
+      }
+    },
+    {
+      "name": "unsigned-base-patient-observation",
+      "cardHex": "025348320400ad1e9adfef6352f862f6213d0c68a7bcf6940d6cc321ec4c49a72ba1c510885c065ff6a3a8ed8ee1906ba5a96f8300779b",
+      "expectedAuthKind": "none",
+      "expectedInnerBodyHex": "025348320400ad1e9adfef6352f862f6213d0c68a7bcf6940d6cc321ec4c49a72ba1c510885c065ff6a3a8ed8ee1906ba5a96f8300",
+      "baseSha256": "5d565d8924840e290d2b5642c447ae1e77f6c38f435637d791130d953bc3935b",
+      "trace": {
+        "urlMode": 1,
+        "canonical": true,
+        "resourceTypes": [
+          "Patient",
+          "Observation"
+        ],
+        "order": 1,
+        "envelope": true,
+        "textSlots": 4,
+        "rawSlots": 0,
+        "pass1": {
+          "position": 23,
+          "low": 1674495072,
+          "range": 250331808
+        },
+        "flush": {
+          "position": 47,
+          "low": 2842657536,
+          "range": 402963456
+        }
+      },
+      "expectedBundle": {
+        "resourceType": "Bundle",
+        "type": "collection",
+        "entry": [
+          {
+            "fullUrl": "resource:0",
+            "resource": {
+              "resourceType": "Patient",
+              "id": "0",
+              "name": [
+                {
+                  "family": "Méndez",
+                  "given": [
+                    "Julian"
+                  ]
+                }
+              ],
+              "birthDate": "1985-07-08",
+              "gender": "male"
+            }
+          },
+          {
+            "fullUrl": "resource:1",
+            "resource": {
+              "resourceType": "Observation",
+              "id": "1",
+              "status": "final",
+              "subject": {
+                "reference": "resource:0"
+              },
+              "effectiveDateTime": "2025-02-15",
+              "code": {
+                "text": "Outdoor activity"
+              },
+              "valueString": "Walking"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "unsigned-base-link-only",
+      "cardHex": "02534832040001d0dd08e84e745f3a2918fbe00e3d0a0c843d81f1e26dce1212c7e0990bfa743c2007b80040d6c96a254e4c3287365e6bddd92e35647cf20e26421c40adab8d8ece4ecd0b05a9758a3ffcf9213fa7e94f46ae9a4aced70432c60fcda25bbc58368bbad74c46966f9eb1f167e1608da75605ab91e58ef4cd562930f82b9f5757a5d570cc733d4725ee7b696f8d358dcbbbc11800ac58",
+      "expectedAuthKind": "none",
+      "expectedInnerBodyHex": "02534832040001d0dd08e84e745f3a2918fbe00e3d0a0c843d81f1e26dce1212c7e0990bfa743c2007b80040d6c96a254e4c3287365e6bddd92e35647cf20e26421c40adab8d8ece4ecd0b05a9758a3ffcf9213fa7e94f46ae9a4aced70432c60fcda25bbc58368bbad74c46966f9eb1f167e1608da75605ab91e58ef4cd562930f82b9f5757a5d570cc733d4725ee7b696f8d358dcbbbc11800",
+      "baseSha256": "5d565d8924840e290d2b5642c447ae1e77f6c38f435637d791130d953bc3935b",
+      "trace": {
+        "envelope": false,
+        "textSlots": 0,
+        "rawSlots": 1,
+        "pass1": {
+          "position": 4,
+          "low": 0,
+          "range": 57220458
+        },
+        "rawCborBytes": 183,
+        "flush": {
+          "position": 148,
+          "low": 3149993984,
+          "range": 785369600
+        }
+      },
+      "expectedShlink": {
+        "url": "https://lab.smarthealth.cards/demo-shl/ips-ed-trauma.jwe",
+        "key": "FxWPAyPu22V2albOYxVdIsMZl58eD4jfW53OPBATWW4",
+        "exp": 1924905600,
+        "flag": "U",
+        "label": "Full ED Trauma Transfer Summary + Labs"
+      }
+    },
+    {
+      "name": "unsigned-base-hybrid-loinc",
+      "cardHex": "025348320400ff4d86bd539b2a8aaa13e1ccafb3b89f80cec78e72f04bb43b6d1672cd99bee7b6066b970b3677398dba8d26a9f8990316e7ff65ae05ed0d339f3e5ff9719e7b009c0d5092234bc2d188ebe39180fbb3c125981672ee3d88dd897cba25c6a1f6ce35cb12b9daac7dc568ac5002e98cc7f18ad56bd84422",
+      "expectedAuthKind": "none",
+      "expectedInnerBodyHex": "025348320400ff4d86bd539b2a8aaa13e1ccafb3b89f80cec78e72f04bb43b6d1672cd99bee7b6066b970b3677398dba8d26a9f8990316e7ff65ae05ed0d339f3e5ff9719e7b009c0d5092234bc2d188ebe39180fbb3c125981672ee3d88dd897cba25c6a1f6ce35cb12b9daac7dc568ac5002e98cc7f18ad56bd8",
+      "baseSha256": "5d565d8924840e290d2b5642c447ae1e77f6c38f435637d791130d953bc3935b",
+      "trace": {
+        "urlMode": 1,
+        "canonical": true,
+        "resourceTypes": [
+          "Patient",
+          "Observation"
+        ],
+        "vocabOrdinal": 71187,
+        "displayMode": 1,
+        "order": 1,
+        "envelope": true,
+        "textSlots": 7,
+        "rawSlots": 0,
+        "pass1": {
+          "position": 65,
+          "low": 1812043237,
+          "range": 110634685
+        },
+        "flush": {
+          "position": 117,
+          "low": 2329242584,
+          "range": 6488160
+        }
+      },
+      "expectedBundle": {
+        "resourceType": "Bundle",
+        "type": "collection",
+        "entry": [
+          {
+            "fullUrl": "resource:0",
+            "resource": {
+              "resourceType": "Patient",
+              "id": "0",
+              "name": [
+                {
+                  "family": "Méndez",
+                  "given": [
+                    "Julian"
+                  ]
+                }
+              ],
+              "birthDate": "1985-07-08",
+              "gender": "male"
+            }
+          },
+          {
+            "fullUrl": "resource:1",
+            "resource": {
+              "resourceType": "Observation",
+              "id": "1",
+              "status": "final",
+              "subject": {
+                "reference": "resource:0"
+              },
+              "effectiveDateTime": "2025-02-15",
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "72166-2",
+                    "display": "Tobacco smoking status"
+                  }
+                ]
+              },
+              "valueString": "Never"
+            }
+          }
+        ]
+      },
+      "expectedShlink": {
+        "url": "https://shl.example.org/m/9f8e7d6c5b4a3210",
+        "key": "FxWPAyPu22V2albOYxVdIsMZl58eD4jfW53OPBATWW4",
+        "exp": 1924905600,
+        "flag": "U",
+        "label": "Additional information"
+      }
+    },
+    {
+      "name": "unsigned-base-open-extension",
+      "cardHex": "025348320400ad1e9adfef6352f862f621413bfc9217ea2f5bbff079f1f45f3cccfc37f612c11cf2d105fda1f0f19edb7a3fb2464f44f0c2b18ba3dc6f5c443b0811325b005adb",
+      "expectedAuthKind": "none",
+      "expectedInnerBodyHex": "025348320400ad1e9adfef6352f862f621413bfc9217ea2f5bbff079f1f45f3cccfc37f612c11cf2d105fda1f0f19edb7a3fb2464f44f0c2b18ba3dc6f5c443b0811325b00",
+      "baseSha256": "5d565d8924840e290d2b5642c447ae1e77f6c38f435637d791130d953bc3935b",
+      "trace": {
+        "urlMode": 1,
+        "canonical": true,
+        "resourceTypes": [
+          "Patient",
+          "Observation"
+        ],
+        "order": 1,
+        "envelope": true,
+        "textSlots": 5,
+        "rawSlots": 0,
+        "pass1": {
+          "position": 28,
+          "low": 514329600,
+          "range": 1805413888
+        },
+        "flush": {
+          "position": 63,
+          "low": 288512768,
+          "range": 929774592
+        }
+      },
+      "expectedJson": "{\"bundle\":{\"resourceType\":\"Bundle\",\"type\":\"collection\",\"entry\":[{\"fullUrl\":\"resource:0\",\"resource\":{\"resourceType\":\"Patient\",\"id\":\"0\",\"name\":[{\"family\":\"M\\u00e9ndez\",\"given\":[\"Julian\"]}],\"gender\":\"male\",\"birthDate\":\"1985-07-08\"}},{\"fullUrl\":\"resource:1\",\"resource\":{\"resourceType\":\"Observation\",\"id\":\"1\",\"status\":\"final\",\"code\":{\"text\":\"Outdoor activity\"},\"subject\":{\"reference\":\"resource:0\"},\"effectiveDateTime\":\"2025-02-15\",\"valueString\":\"Walking\",\"extension\":[{\"url\":\"https://lab.example.org/day\",\"valueDecimal\":1.2500}]}}]}}"
+    },
+    {
+      "name": "refuse-bad-check",
+      "cardHex": "025348320400ad1e9adfef6352f862f6213d0c68a7bcf6940d6cc321ec4c49a72ba1c510885c065ff6a3a8ed8ee1906ba5a96f8300779a",
+      "expectedError": "card check failed"
+    },
+    {
+      "name": "refuse-too-short",
+      "cardHex": "0200",
+      "expectedError": "too short"
+    },
+    {
+      "name": "refuse-non-canonical-leb128",
+      "cardHex": "8200017be4",
+      "expectedError": "shortest form"
+    },
+    {
+      "name": "refuse-reserved-envelope-tag-0x03",
+      "cardHex": "80000301001d82",
+      "expectedError": "unsupported auth envelope tag"
+    },
+    {
+      "name": "refuse-reserved-key-ref-tag-0x02",
+      "cardHex": "80000201020001aa02008dbb",
+      "expectedError": "unsupported reserved key_ref tag"
+    },
+    {
+      "name": "refuse-reserved-bind-kind-tag-0x02",
+      "cardHex": "800002010101020304050607080201aa02006f66",
+      "expectedError": "unsupported bind_kind"
+    },
+    {
+      "name": "bad-sh2-frame",
+      "cardHex": "025348320100ad1e9adfef6352f862f6213d0c68a7bcf6940d6cc321ec4c49a72ba1c510885c065ff6a3a8ed8ee1906ba5a96f830064b3",
+      "decode": true,
+      "expectedError": "unsupported SH2 frame"
+    },
+    {
+      "name": "bad-base-marker",
+      "cardHex": "025348320401ad1e9adfef6352f862f6213d0c68a7bcf6940d6cc321ec4c49a72ba1c510885c065ff6a3a8ed8ee1906ba5a96f8300dc5d",
+      "decode": true,
+      "expectedError": "invalid Base marker"
+    },
+    {
+      "name": "short-flush",
+      "cardHex": "025348320400ad1e9adfef6352f862f6213d0c68a7bcf6940d6cc321ec4c49a72ba1c510885c065ff6a3a8ed8ee1906ba5a96f83de41",
+      "decode": true,
+      "expectedError": "truncated range stream"
+    },
+    {
+      "name": "trailing-range-byte",
+      "cardHex": "025348320400ad1e9adfef6352f862f6213d0c68a7bcf6940d6cc321ec4c49a72ba1c510885c065ff6a3a8ed8ee1906ba5a96f8300006055",
+      "decode": true,
+      "expectedError": "noncanonical range stream termination"
+    },
+    {
+      "name": "changed-final-flush",
+      "cardHex": "025348320400ad1e9adfef6352f862f6213d0c68a7bcf6940d6cc321ec4c49a72ba1c510885c065ff6a3a8ed8ee1906ba5a96f83013ba4",
+      "decode": true,
+      "expectedError": "noncanonical range stream termination"
+    }
+  ]
+}
