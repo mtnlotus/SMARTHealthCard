@@ -72,6 +72,9 @@ public final class TrustManager {
 		}
 		registry.add(snapshot: snapshot, trusted: true)
 		Logger.verification.info("Loaded issuer directory '\(name)' with \(snapshot.issuerInfo.count) entries.")
+		if snapshot.skippedIssuerCount > 0 {
+			Logger.verification.warning("Skipped \(snapshot.skippedIssuerCount) malformed issuer entries in directory '\(name)'; they are not trusted.")
+		}
 	}
 
 	public func addIssuer(_ issuerInfo: IssuerInfo) {

@@ -64,6 +64,46 @@ public struct JWK: Codable, Hashable, Sendable {
 		self.crlVersion = crlVersion
 	}
 
+	/**
+	 Decodes a JWK, accepting `crlVersion` as an integer or a numeric string.
+
+	 The SMART Health Cards spec defines `crlVersion` as an integer, but some published issuer directories
+	 encode it as a string (for example `"1"`). A numeric string decodes to its integer value. Any other
+	 value fails decoding, so the key is rejected rather than silently losing its revocation list.
+	 Encoding always writes an integer.
+	 */
+	public init(from decoder: any Decoder) throws {
+		let container = try decoder.container(keyedBy: CodingKeys.self)
+		self.kty = try container.decode(String.self, forKey: .kty)
+		self.kid = try container.decodeIfPresent(String.self, forKey: .kid)
+		self.use = try container.decodeIfPresent(String.self, forKey: .use)
+		self.alg = try container.decodeIfPresent(String.self, forKey: .alg)
+		self.keyOps = try container.decodeIfPresent([String].self, forKey: .keyOps)
+		self.crv = try container.decodeIfPresent(String.self, forKey: .crv)
+		self.x = try container.decodeIfPresent(String.self, forKey: .x)
+		self.y = try container.decodeIfPresent(String.self, forKey: .y)
+		self.d = try container.decodeIfPresent(String.self, forKey: .d)
+		self.pub = try container.decodeIfPresent(String.self, forKey: .pub)
+		self.priv = try container.decodeIfPresent(String.self, forKey: .priv)
+		self.x5c = try container.decodeIfPresent([String].self, forKey: .x5c)
+		self.crlVersion = try Self.decodeCRLVersion(from: container)
+	}
+
+	private static func decodeCRLVersion(from container: KeyedDecodingContainer<CodingKeys>) throws -> Int? {
+		guard container.contains(.crlVersion), try !container.decodeNil(forKey: .crlVersion) else {
+			return nil
+		}
+		if let version = try? container.decode(Int.self, forKey: .crlVersion) {
+			return version
+		}
+		let text = try container.decode(String.self, forKey: .crlVersion)
+		guard let version = Int(text.trimmingCharacters(in: .whitespaces)) else {
+			throw DecodingError.dataCorruptedError(forKey: .crlVersion, in: container,
+				debugDescription: "crlVersion '\(text)' is not an integer.")
+		}
+		return version
+	}
+
 	/// `true` if this JWK carries private key material.
 	public var containsPrivateKey: Bool { d != nil || priv != nil }
 

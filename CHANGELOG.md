@@ -44,3 +44,7 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 - Numeric QR decoding silently dropped invalid digit pairs.
 - `try!` and silent failures when loading issuer directories.
 - Build failure on macOS caused by `UIImage`.
+- One malformed entry rejected an entire issuer directory. The VCI directory publishes `crlVersion` as the string `"1"` for one issuer, so none of its 650 issuers loaded. Now:
+  - `JWK` accepts `crlVersion` as an integer or a numeric string. Any other value rejects the key, so revocation checking is never silently dropped.
+  - `IssuerInfo` decodes keys individually, as `JWKSet` does, dropping only a malformed key.
+  - `IssuerDirectorySnapshot` decodes issuers individually and skips a malformed one. A skipped issuer is not trusted. `skippedIssuerCount` reports how many were skipped, and `TrustManager` logs a warning.

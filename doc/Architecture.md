@@ -62,7 +62,7 @@ graph LR
   - caps response size (64 MiB by default);
   - times out after 15 s;
   - does **not** follow redirects by default.
-- **`TrustedIssuerRegistry`** is an immutable, `Sendable` value built from VCI-style directory snapshots. It answers two questions: is this issuer trusted, and which keys did the directory publish for it?
+- **`TrustedIssuerRegistry`** is an immutable, `Sendable` value built from VCI-style directory snapshots. It answers two questions: is this issuer trusted, and which keys did the directory publish for it? Directory decoding is lenient per entry: a malformed issuer or key is skipped, not trusted, and the rest of the directory still loads (`IssuerDirectorySnapshot.skippedIssuerCount`).
 - **`IssuerKeyProvider`** returns the JWKS for an issuer.
   - `StaticKeyProvider` works offline and for tests.
   - `RemoteKeyProvider` is an actor that fetches `<iss>/.well-known/jwks.json` over https only. It caches results for 24 h by default; call `clearCache()` to reset.
